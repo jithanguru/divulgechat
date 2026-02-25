@@ -7,6 +7,9 @@ export default defineConfig({
     react({
       babel: {
         plugins: [['babel-plugin-react-compiler']],
+        build: {
+    chunkSizeWarningLimit: 1000, // Raises the limit to 1000 kB
+  }
       },
     }),
   ],
