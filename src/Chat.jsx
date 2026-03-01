@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { db } from './firebase';
 import { collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from 'firebase/firestore';
 
-function Chat({ user }) {
+function Chat({ user, profile }) {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const bottomRef = useRef();
@@ -10,7 +10,7 @@ function Chat({ user }) {
   // Fetch messages in real-time
   useEffect(() => {
     const q = query(collection(db, 'messages'), orderBy('createdAt'), limit(50));
-    
+
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const fetchedMessages = snapshot.docs.map((doc) => ({
         ...doc.data(),
@@ -32,28 +32,42 @@ function Chat({ user }) {
     if (!newMessage.trim()) return;
 
     const { uid } = user;
-    
+
     // Send message to Firestore
     await addDoc(collection(db, 'messages'), {
       text: newMessage,
       createdAt: serverTimestamp(),
       uid,
+      nickname: profile.nickname,
+      gender: profile.gender
     });
-    
+
     setNewMessage('');
+  };
+
+  const getGenderIcon = (gender) => {
+    if (gender === 'Male') return '🧔🏻';
+    if (gender === 'Female') return '👩🏻‍🦰';
+    return '⚧️';
   };
 
   return (
     <div className="chat-room">
       <div className="messages-container">
         {messages.map((msg) => (
-          <div key={msg.id} className={`message ${msg.uid === user.uid ? 'sent' : 'received'}`}>
-            <p>{msg.text}</p>
+          <div key={msg.id} className={`message-wrapper ${msg.uid === user.uid ? 'sent' : 'received'}`}>
+            <div className="message-header">
+              <span className="message-nickname">{msg.nickname || 'Anonymous'}</span>
+              <span className="message-gender">{getGenderIcon(msg.gender)}</span>
+            </div>
+            <div className="message">
+              <p>{msg.text}</p>
+            </div>
           </div>
         ))}
         <div ref={bottomRef}></div>
       </div>
-      
+
       <form onSubmit={sendMessage} className="message-form">
         <input
           value={newMessage}
