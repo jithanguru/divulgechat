@@ -1,0 +1,202 @@
+<svg
+  width="120"
+  height="120"
+  viewBox="0 0 120 120"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  style="user-select: none;"
+>
+  <!-- EMBEDDED CSS ANIMATIONS -->
+  <style>
+    /* Playful wiggle/floating effect for the entire loader */
+    svg {
+      animation: cartoon-float 3s ease-in-out infinite;
+      overflow: visible;
+    }
+
+    /* Rotation animations */
+    .gear-large {
+      transform-origin: 45px 50px;
+      animation: spin-clockwise 3.5s linear infinite;
+    }
+
+    .gear-small {
+      transform-origin: 82px 72px;
+      animation: spin-counter-clockwise 2.625s linear infinite; /* 3.5s * (6 teeth / 8 teeth) */
+    }
+
+    /* Cartoon sparks/particles winking in and out */
+    .cartoon-sparkle {
+      animation: sparkle-pulse 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .sparkle-1 {
+      animation-delay: 0s;
+    }
+
+    .sparkle-2 {
+      animation-delay: 0.6s;
+    }
+
+    .sparkle-3 {
+      animation-delay: 1.2s;
+    }
+
+    /* Keyframes */
+    @keyframes spin-clockwise {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spin-counter-clockwise {
+      0% {
+        transform: rotate(15deg); /* Offset of 15deg to perfectly mesh teeth at start */
+      }
+      100% {
+        transform: rotate(-345deg); /* -345deg is exactly 15deg - 360deg */
+      }
+    }
+
+    @keyframes cartoon-float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(2deg);
+      }
+    }
+
+    @keyframes sparkle-pulse {
+      0%, 100% {
+        transform: scale(0.3) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1) rotate(45deg);
+        opacity: 0.9;
+      }
+    }
+  </style>
+
+  <!-- DEFINITIONS FOR GRADIENTS & MASKS -->
+  <defs>
+    <!-- Soft, appealing cartoon gradients -->
+    <linearGradient id="largeGearGrad" x1="20" y1="20" x2="70" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff7a59" />
+      <stop offset="100%" stop-color="#ff5c5c" />
+    </linearGradient>
+    
+    <linearGradient id="smallGearGrad" x1="68" y1="52" x2="96" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe494" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+
+    <!-- Masks for clean center holes -->
+    <mask id="largeGearMask">
+      <rect x="0" y="0" width="120" height="120" fill="white" />
+      <circle cx="45" cy="50" r="9" fill="black" />
+    </mask>
+    <mask id="smallGearMask">
+      <rect x="0" y="0" width="120" height="120" fill="white" />
+      <circle cx="82" cy="72" r="6.5" fill="black" />
+    </mask>
+  </defs>
+
+  <!-- SPARKLES / DECORATIONS -->
+  <!-- Sparkle 1 -->
+  <path
+    class="cartoon-sparkle sparkle-1"
+    d="M 24,18 L 26,22 L 30,24 L 26,26 L 24,30 L 22,26 L 18,24 L 22,22 Z"
+    fill="#ffeb3b"
+    stroke="#1e1e24"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+    style="transform-origin: 24px 24px;"
+  />
+  <!-- Sparkle 2 -->
+  <path
+    class="cartoon-sparkle sparkle-2"
+    d="M 98,28 L 99.5,31 L 102.5,32.5 L 99.5,34 L 98,37 L 96.5,34 L 93.5,32.5 L 96.5,31 Z"
+    fill="#06d6a0"
+    stroke="#1e1e24"
+    stroke-width="2"
+    stroke-linejoin="round"
+    style="transform-origin: 98px 32.5px;"
+  />
+  <!-- Sparkle 3 -->
+  <path
+    class="cartoon-sparkle sparkle-3"
+    d="M 60,105 L 61,107 L 63,108 L 61,109 L 60,111 L 59,109 L 57,108 L 59,107 Z"
+    fill="#ffd166"
+    stroke="#1e1e24"
+    stroke-width="2"
+    stroke-linejoin="round"
+    style="transform-origin: 60px 108px;"
+  />
+
+  <!-- GEAR 1: LARGE GEAR -->
+  <g class="gear-large">
+    <!-- Outline Layer -->
+    <g mask="url(#largeGearMask)">
+      <!-- Teeth -->
+      <rect x="36.5" y="15.5" width="17" height="69" rx="6.5" ry="6.5" fill="#1e1e24" />
+      <rect x="36.5" y="15.5" width="17" height="69" rx="6.5" ry="6.5" fill="#1e1e24" transform="rotate(45, 45, 50)" />
+      <rect x="36.5" y="15.5" width="17" height="69" rx="6.5" ry="6.5" fill="#1e1e24" transform="rotate(90, 45, 50)" />
+      <rect x="36.5" y="15.5" width="17" height="69" rx="6.5" ry="6.5" fill="#1e1e24" transform="rotate(135, 45, 50)" />
+      <!-- Main Body -->
+      <circle cx="45" cy="50" r="25" fill="#1e1e24" />
+    </g>
+
+    <!-- Inner / Fill Layer -->
+    <g mask="url(#largeGearMask)">
+      <!-- Teeth -->
+      <rect x="38" y="17" width="14" height="66" rx="5" ry="5" fill="url(#largeGearGrad)" />
+      <rect x="38" y="17" width="14" height="66" rx="5" ry="5" fill="url(#largeGearGrad)" transform="rotate(45, 45, 50)" />
+      <rect x="38" y="17" width="14" height="66" rx="5" ry="5" fill="url(#largeGearGrad)" transform="rotate(90, 45, 50)" transform-origin="45px 50px" />
+      <rect x="38" y="17" width="14" height="66" rx="5" ry="5" fill="url(#largeGearGrad)" transform="rotate(135, 45, 50)" transform-origin="45px 50px" />
+      <!-- Main Body -->
+      <circle cx="45" cy="50" r="22" fill="url(#largeGearGrad)" />
+      
+      <!-- Highlight arcs for cartoon style -->
+      <circle cx="43" cy="48" r="18" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="20 40" opacity="0.4" />
+    </g>
+    
+    <!-- Center Hole Outlines -->
+    <circle cx="45" cy="50" r="9" fill="none" stroke="#1e1e24" stroke-width="5.5" />
+    <circle cx="45" cy="50" r="13" fill="none" stroke="#1e1e24" stroke-width="2.5" stroke-dasharray="3 4" opacity="0.3" />
+  </g>
+
+  <!-- GEAR 2: SMALL GEAR -->
+  <g class="gear-small">
+    <!-- Outline Layer -->
+    <g mask="url(#smallGearMask)">
+      <!-- Teeth -->
+      <rect x="75" y="51.5" width="14" height="41" rx="5" ry="5" fill="#1e1e24" />
+      <rect x="75" y="51.5" width="14" height="41" rx="5" ry="5" fill="#1e1e24" transform="rotate(60, 82, 72)" />
+      <rect x="75" y="51.5" width="14" height="41" rx="5" ry="5" fill="#1e1e24" transform="rotate(120, 82, 72)" />
+      <!-- Main Body -->
+      <circle cx="82" cy="72" r="16.5" fill="#1e1e24" />
+    </g>
+
+    <!-- Inner / Fill Layer -->
+    <g mask="url(#smallGearMask)">
+      <!-- Teeth -->
+      <rect x="76.5" y="53" width="11" height="38" rx="4" ry="4" fill="url(#smallGearGrad)" />
+      <rect x="76.5" y="53" width="11" height="38" rx="4" ry="4" fill="url(#smallGearGrad)" transform="rotate(60, 82, 72)" />
+      <rect x="76.5" y="53" width="11" height="38" rx="4" ry="4" fill="url(#smallGearGrad)" transform="rotate(120, 82, 72)" />
+      <!-- Main Body -->
+      <circle cx="82" cy="72" r="14" fill="url(#smallGearGrad)" />
+      
+      <!-- Highlight arcs -->
+      <circle cx="80.5" cy="70.5" r="11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 25" opacity="0.5" />
+    </g>
+
+    <!-- Center Hole Outlines -->
+    <circle cx="82" cy="72" r="6.5" fill="none" stroke="#1e1e24" stroke-width="5" />
+  </g>
+</svg>
